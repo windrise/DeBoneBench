@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from eval_consensus import validate_suite
 from gap_consensus import creates_unverified_fork, decide, distal_conflict, matched_node, run
 
 
@@ -66,6 +67,25 @@ class GapConsensusTests(unittest.TestCase):
     def test_invalid_support(self):
         with self.assertRaises(ValueError):
             decide(self.w, 0, dict(self.row, offsets=[-1]))
+
+    def test_reject_partial_expansion(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = []
+            for seq, start in [('427-42-1', 20), ('545-16-1', 40), ('416-21-1', 40)]:
+                (root/seq).mkdir()
+                paths.append(root/seq/'rpca_consensus.npz')
+                np.savez(paths[-1], frame_ids=np.arange(start, start+20))
+            validate_suite(paths, 'expansion', 0)
+            with self.assertRaisesRegex(ValueError, 'sequence set mismatch'):
+                validate_suite(paths[:-1], 'expansion', 0)
+            np.savez(paths[-1], frame_ids=np.arange(39, 59))
+            with self.assertRaisesRegex(ValueError, 'frame IDs mismatch'):
+                validate_suite(paths, 'expansion', 0)
+
+    def test_require_tail_cutoff(self):
+        with self.assertRaisesRegex(ValueError, 'requires --first 20'):
+            validate_suite([], 'tail', 0)
 
     def test_inconsistent_prior_is_rejected(self):
         with TemporaryDirectory() as directory:
