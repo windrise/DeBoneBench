@@ -1,0 +1,70 @@
+{
+  "model": "BS-Diff",
+  "sampler": "DDIM-15",
+  "step_mode": "x0",
+  "use_ema": false,
+  "steps": 15,
+  "stage1_ckpt": "/home/antigravity/debone_benchmark/checkpoints/bs_diff/Aug_Final_ctrain.pth",
+  "stage2_ckpt": "/home/antigravity/debone_benchmark/checkpoints/bs_diff/Aug_Hybrid_autoencoder.pth",
+  "device": "cpu",
+  "threads": 4,
+  "num_images": 3,
+  "mean_total_s": 242.5660122666668,
+  "std_total_s": 2.312229836950908,
+  "mean_stage1_s": 224.90491536800073,
+  "mean_stage2_s": 17.661096898666074,
+  "ddpm_calibration": {
+    "steps_measured": 5,
+    "elapsed_5_steps_s": 119.91931182900043,
+    "per_step_s": 23.983862365800086,
+    "extrapolated_1000_steps_s": 23983.862365800087
+  },
+  "per_image": {
+    "22.png": {
+      "stage1_s": 229.67849703899992,
+      "stage2_s": 14.288323986998876,
+      "total_s": 243.9668210259988,
+      "s1_range": [
+        0,
+        255
+      ],
+      "s2_range": [
+        0,
+        236
+      ],
+      "s1_mean": 160.28802490234375,
+      "s2_mean": 127.80637741088867
+    },
+    "463.png": {
+      "stage1_s": 221.1121174200016,
+      "stage2_s": 23.312379159999182,
+      "total_s": 244.42449658000078,
+      "s1_range": [
+        15,
+        255
+      ],
+      "s2_range": [
+        0,
+        226
+      ],
+      "s1_mean": 202.75991821289062,
+      "s2_mean": 136.31832122802734
+    },
+    "854.png": {
+      "stage1_s": 223.92413164500067,
+      "stage2_s": 15.382587549000164,
+      "total_s": 239.30671919400083,
+      "s1_range": [
+        14,
+        255
+      ],
+      "s2_range": [
+        0,
+        240
+      ],
+      "s1_mean": 191.24717712402344,
+      "s2_mean": 130.91406631469727
+    }
+  },
+  "extrapolated_ddpm1000_total_s": 24001.52346269875
+}

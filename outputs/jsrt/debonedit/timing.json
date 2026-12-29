@@ -1,0 +1,46 @@
+{
+  "model": "DeBoneDiT",
+  "dae_ckpt": "checkpoints/debonedit/2025-11-21-JSRT-VQGAN1.pth",
+  "dit_ckpt": "checkpoints/debonedit/dit-2000-2025-12-21-J-ema-noise-2000-dl-8c-s1-dep1.pth",
+  "guidance_w": 1.0,
+  "skip_uc": true,
+  "steps": 50,
+  "nfe": 50,
+  "device": "cpu",
+  "threads": 4,
+  "num_images": 3,
+  "mean_total_s": 257.0122722113335,
+  "std_total_s": 16.899549281412984,
+  "per_image": {
+    "JPCLN001.png": {
+      "encode_s": 20.472277173000293,
+      "denoise_s": 211.82672593799998,
+      "decode_s": 14.374783276000016,
+      "total_s": 246.6737863870003,
+      "nfe": 50,
+      "min_u8": 0,
+      "max_u8": 238,
+      "mean_u8": 131.38011169433594
+    },
+    "JPCLN127.png": {
+      "encode_s": 14.895100525999624,
+      "denoise_s": 212.65070605900019,
+      "decode_s": 15.974815419000151,
+      "total_s": 243.52062200399996,
+      "nfe": 50,
+      "min_u8": 0,
+      "max_u8": 255,
+      "mean_u8": 130.65972709655762
+    },
+    "JPCNN093.png": {
+      "encode_s": 13.888616249000734,
+      "denoise_s": 250.75579429799927,
+      "decode_s": 16.19799769600013,
+      "total_s": 280.84240824300014,
+      "nfe": 50,
+      "min_u8": 0,
+      "max_u8": 255,
+      "mean_u8": 130.70736503601074
+    }
+  }
+}

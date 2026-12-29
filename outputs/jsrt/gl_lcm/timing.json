@@ -1,0 +1,55 @@
+{
+  "model": "GL-LCM",
+  "dataset_type": "jsrt",
+  "vqgan_ckpt": "checkpoints/gl_lcm/2025-02-04-Mask-JSRT-VQGAN.pth",
+  "unet_ckpt": "checkpoints/gl_lcm/masked_lcm-600JSRT-2025-02-10-myModel.pth",
+  "steps": 50,
+  "alpha": 3,
+  "init_clip_g": 1.7,
+  "init_clip_l": 3.0,
+  "clip_rate": 0.025,
+  "device": "cpu",
+  "threads": 4,
+  "num_images": 3,
+  "mean_total_model_s": 315.2980397129998,
+  "std_total_model_s": 10.324609203008459,
+  "mean_total_with_seg_s": 315.2980397129998,
+  "per_image": {
+    "JPCLN001.png": {
+      "lung_seg_s": 0.0,
+      "encode_s": 25.78989228699993,
+      "denoise_s": 257.63812023300034,
+      "decode_s": 29.448075470999356,
+      "fusion_s": 0.38738338200073485,
+      "total_model_s": 313.26347137300036,
+      "total_with_seg_s": 313.26347137300036,
+      "min_u8": 0,
+      "max_u8": 220,
+      "mean_u8": 124.60730743408203
+    },
+    "JPCLN127.png": {
+      "lung_seg_s": 0.0,
+      "encode_s": 44.35755186799997,
+      "denoise_s": 250.97308096100005,
+      "decode_s": 33.12484966400007,
+      "fusion_s": 0.3814919019996523,
+      "total_model_s": 328.83697439499974,
+      "total_with_seg_s": 328.83697439499974,
+      "min_u8": 0,
+      "max_u8": 234,
+      "mean_u8": 126.45424365997314
+    },
+    "JPCNN093.png": {
+      "lung_seg_s": 0.0,
+      "encode_s": 27.782230613998763,
+      "denoise_s": 248.6611109360001,
+      "decode_s": 26.97506874999999,
+      "fusion_s": 0.3752630710005178,
+      "total_model_s": 303.7936733709994,
+      "total_with_seg_s": 303.7936733709994,
+      "min_u8": 0,
+      "max_u8": 226,
+      "mean_u8": 126.01571941375732
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "model": "ResNet-BS",
+  "ckpt": "repos/CXR-bone-suppression/trained_network_nonEqualised.tar",
+  "meta": {
+    "epoch_next": 200,
+    "reals_shown": 814400
+  },
+  "interp": "bilinear",
+  "device": "cpu",
+  "threads": 4,
+  "num_images": 31,
+  "num_timed_bs1": 10,
+  "mean_total_s": 1.4685940112000027,
+  "std_total_s": 0.2830898304000109,
+  "mean_forward_s": 1.4030219516999296,
+  "per_image": {
+    "JPCNN063.png": {
+      "preprocess_s": 0.051777057999970566,
+      "forward_s": 1.2777776289999565,
+      "postprocess_save_s": 0.0024227879998761637,
+      "total_s": 1.3319774749998032,
+      "min_u8": 0,
+      "max_u8": 227,
+      "mean_u8": 140.2552490234375
+    },
+    "JPCNN064.png": {
+      "preprocess_s": 0.05136183100012204,
+      "forward_s": 1.1198872830000255,
+      "postprocess_save_s": 0.00217131999988851,
+      "total_s": 1.173420434000036,
+      "min_u8": 0,
+      "max_u8": 246,
+      "mean_u8": 138.0047149658203
+    },
+    "JPCNN065.png": {
+      "preprocess_s": 0.05389917599995897,
+      "forward_s": 1.0986992829998599,
+      "postprocess_save_s": 0.0021240510000097856,
+      "total_s": 1.1547225099998286,
+      "min_u8": 0,
+      "max_u8": 227,
+      "mean_u8": 142.25682067871094
+    },
+    "JPCNN066.png": {
+      "preprocess_s": 0.059205737999945995,
+      "forward_s": 1.2808188839999275,
+      "postprocess_save_s": 0.002516282000215142,
+      "total_s": 1.3425409040000886,
+      "min_u8": 0,
+      "max_u8": 212,
+      "mean_u8": 142.90997314453125
+    },
+    "JPCNN067.png": {
+      "preprocess_s": 0.05647535800017067,
+      "forward_s": 1.4068307309999,
+      "postprocess_save_s": 0.0021690779999516963,
+      "total_s": 1.4654751670000223,
+      "min_u8": 0,
+      "max_u8": 227,
+      "mean_u8": 142.5700225830078
+    },
+    "JPCNN068.png": {
+      "preprocess_s": 0.0519558250002774,
+      "forward_s": 1.4047858679996352,
+      "postprocess_save_s": 0.0031529550001323514,
+      "total_s": 1.459894648000045,
+      "min_u8": 0,
+      "max_u8": 233,
+      "mean_u8": 140.3902587890625
+    },
+    "JPCNN069.png": {
+      "preprocess_s": 0.057621628000106284,
+      "forward_s": 1.5724906460000057,
+      "postprocess_save_s": 0.005649962000006781,
+      "total_s": 1.6357622360001187,
+      "min_u8": 0,
+      "max_u8": 243,
+      "mean_u8": 139.75196838378906
+    },
+    "JPCNN070.png": {
+      "preprocess_s": 0.09454935600024328,
+      "forward_s": 1.96909081900003,
+      "postprocess_save_s": 0.0029671409997718,
+      "total_s": 2.066607316000045,
+      "min_u8": 0,
+      "max_u8": 226,
+      "mean_u8": 141.9571533203125
+    },
+    "JPCNN071.png": {
+      "preprocess_s": 0.0832856100000754,
+      "forward_s": 1.7485507289998168,
+      "postprocess_save_s": 0.002974278000237973,
+      "total_s": 1.8348106170001302,
+      "min_u8": 0,
+      "max_u8": 218,
+      "mean_u8": 140.0684814453125
+    },
+    "JPCNN072.png": {
+      "preprocess_s": 0.06712258299967289,
+      "forward_s": 1.1512876450001386,
+      "postprocess_save_s": 0.002318577000096411,
+      "total_s": 1.2207288049999079,
+      "min_u8": 0,
+      "max_u8": 213,
+      "mean_u8": 140.2631378173828
+    }
+  }
+}

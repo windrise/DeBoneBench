@@ -1,0 +1,33 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Large reproducible external dependencies (fetched via scripts/setup_repos_and_data.sh)
+repos/
+checkpoints/
+
+# Raw datasets & archives (keep deterministic split lists under datasets/splits/)
+datasets/SZCH-X-Rays_testset/
+datasets/SZCH-X-Rays_testset.zip
+datasets/JSRTnew-241/
+datasets/JSRTnew-241.zip
+datasets/RPCA_XCA_test/
+!datasets/splits/
+!datasets/splits/*.txt
+
+# Full GPU re-run outputs & temp logs
+outputs_gpu/
+*.log
+*.tmp

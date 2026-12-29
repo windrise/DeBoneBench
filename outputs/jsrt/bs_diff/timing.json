@@ -1,0 +1,64 @@
+{
+  "model": "BS-Diff",
+  "sampler": "DDIM-15",
+  "step_mode": "x0",
+  "use_ema": false,
+  "steps": 15,
+  "stage1_ckpt": "/home/antigravity/debone_benchmark/checkpoints/bs_diff/Aug_Final_ctrain.pth",
+  "stage2_ckpt": "/home/antigravity/debone_benchmark/checkpoints/bs_diff/Aug_Hybrid_autoencoder.pth",
+  "device": "cpu",
+  "threads": 4,
+  "num_images": 3,
+  "mean_total_s": 247.01332020666632,
+  "std_total_s": 18.426828578041714,
+  "mean_stage1_s": 228.92109893533356,
+  "mean_stage2_s": 18.09222127133277,
+  "ddpm_calibration": null,
+  "per_image": {
+    "JPCLN001.png": {
+      "stage1_s": 256.75258429300084,
+      "stage2_s": 16.31935907299885,
+      "total_s": 273.0719433659997,
+      "s1_range": [
+        6,
+        255
+      ],
+      "s2_range": [
+        0,
+        241
+      ],
+      "s1_mean": 193.36538696289062,
+      "s2_mean": 136.4135398864746
+    },
+    "JPCLN127.png": {
+      "stage1_s": 215.55815708000046,
+      "stage2_s": 18.243817355998544,
+      "total_s": 233.801974435999,
+      "s1_range": [
+        18,
+        255
+      ],
+      "s2_range": [
+        0,
+        229
+      ],
+      "s1_mean": 203.0022430419922,
+      "s2_mean": 136.4276885986328
+    },
+    "JPCNN093.png": {
+      "stage1_s": 214.45255543299936,
+      "stage2_s": 19.713487385000917,
+      "total_s": 234.16604281800028,
+      "s1_range": [
+        3,
+        255
+      ],
+      "s2_range": [
+        0,
+        227
+      ],
+      "s1_mean": 191.98544311523438,
+      "s2_mean": 139.65316009521484
+    }
+  }
+}

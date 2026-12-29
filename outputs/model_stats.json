@@ -1,0 +1,173 @@
+{
+  "debonedit": {
+    "szch_dae": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/debonedit/2025-12-26-SZCH-X-Rays-VQGAN1.pth",
+      "disk_bytes": 153395066,
+      "disk_mb": 146.29,
+      "params": 38329605,
+      "params_m": 38.33,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "VQVAE"
+    },
+    "szch_dit": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/debonedit/dit-2000-2025-12-30-S-ema-noise-2000-dl-8c-s1-dep1.pth",
+      "disk_bytes": 137929410,
+      "disk_mb": 131.54,
+      "params": 34456384,
+      "params_m": 34.456,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "SiT"
+    },
+    "jsrt_dae": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/debonedit/2025-11-21-JSRT-VQGAN1.pth",
+      "disk_bytes": 153394562,
+      "disk_mb": 146.29,
+      "params": 38329605,
+      "params_m": 38.33,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "VQVAE"
+    },
+    "jsrt_dit": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/debonedit/dit-2000-2025-12-21-J-ema-noise-2000-dl-8c-s1-dep1.pth",
+      "disk_bytes": 137929410,
+      "disk_mb": 131.54,
+      "params": 34456384,
+      "params_m": 34.456,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "SiT"
+    }
+  },
+  "gl_lcm": {
+    "szch_vqgan": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/gl_lcm/2024-12-12-Mask-SZCH-VQGAN.pth",
+      "disk_bytes": 153396066,
+      "disk_mb": 146.29,
+      "params": 38329605,
+      "params_m": 38.33,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "VQVAE"
+    },
+    "szch_unet": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/gl_lcm/masked_lcm-600-2024-12-19-myModel.pth",
+      "disk_bytes": 1532961768,
+      "disk_mb": 1461.95,
+      "params": 382978184,
+      "params_m": 382.978,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "UNetModel"
+    },
+    "jsrt_vqgan": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/gl_lcm/2025-02-04-Mask-JSRT-VQGAN.pth",
+      "disk_bytes": 153396066,
+      "disk_mb": 146.29,
+      "params": 38329605,
+      "params_m": 38.33,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "VQVAE"
+    },
+    "jsrt_unet": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/gl_lcm/masked_lcm-600JSRT-2025-02-10-myModel.pth",
+      "disk_bytes": 1532968080,
+      "disk_mb": 1461.95,
+      "params": 382978184,
+      "params_m": 382.978,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "UNetModel"
+    }
+  },
+  "bs_diff": {
+    "stage1_unet": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/bs_diff/Aug_Final_ctrain.pth",
+      "disk_bytes": 4348983650,
+      "disk_mb": 4147.51,
+      "params": 220237762,
+      "params_m": 220.238,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "keys": [
+        "model",
+        "optimizer",
+        "ema",
+        "epoch"
+      ]
+    },
+    "stage2_ae": {
+      "path": "/home/antigravity/debone_benchmark/checkpoints/bs_diff/Aug_Hybrid_autoencoder.pth",
+      "disk_bytes": 137937653,
+      "disk_mb": 131.55,
+      "params": 34449889,
+      "params_m": 34.45,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "class": "AutoencoderKL"
+    }
+  },
+  "resnet_bs": {
+    "network_intermediate_5.tar": {
+      "path": "/home/antigravity/debone_benchmark/repos/CXR-bone-suppression/network_intermediate_5.tar",
+      "disk_bytes": 14705115,
+      "disk_mb": 14.02,
+      "params": 1219841,
+      "params_m": 1.22,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "epoch_next": 200,
+      "reals_shown": 35600
+    },
+    "trained_network_nonEqualised.tar": {
+      "path": "/home/antigravity/debone_benchmark/repos/CXR-bone-suppression/trained_network_nonEqualised.tar",
+      "disk_bytes": 14710215,
+      "disk_mb": 14.03,
+      "params": 1219841,
+      "params_m": 1.22,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "epoch_next": 200,
+      "reals_shown": 814400
+    },
+    "OLD_network_10KFold4000.tar": {
+      "path": "/home/antigravity/debone_benchmark/repos/CXR-bone-suppression/OLD_network_10KFold4000.tar",
+      "disk_bytes": 14705243,
+      "disk_mb": 14.02,
+      "params": 1219841,
+      "params_m": 1.22,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "epoch_next": 4575,
+      "reals_shown": 814350
+    }
+  },
+  "rpca_unet": {
+    "rpca_unet": {
+      "path": "/home/antigravity/debone_benchmark/repos/RPCA-UNet/Results/XCA_RPCA-UNet_Model_al0.40_Tr12000_epoch50_lr1.00e-04.pkl",
+      "disk_bytes": 6485773,
+      "disk_mb": 6.19,
+      "params": 1521312,
+      "params_m": 1.521,
+      "dtypes": [
+        "torch.float32"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "GL-LCM",
+  "dataset_type": "szch",
+  "vqgan_ckpt": "checkpoints/gl_lcm/2024-12-12-Mask-SZCH-VQGAN.pth",
+  "unet_ckpt": "checkpoints/gl_lcm/masked_lcm-600-2024-12-19-myModel.pth",
+  "steps": 50,
+  "alpha": 3,
+  "init_clip_g": 2.0,
+  "init_clip_l": 3.5,
+  "clip_rate": 0.025,
+  "device": "cpu",
+  "threads": 4,
+  "num_images": 3,
+  "mean_total_model_s": 326.13117837333294,
+  "std_total_model_s": 15.34070906872798,
+  "mean_total_with_seg_s": 326.13117837333294,
+  "per_image": {
+    "22.png": {
+      "lung_seg_s": 0.0,
+      "encode_s": 48.109587334000025,
+      "denoise_s": 266.1535208469995,
+      "decode_s": 33.257426125000165,
+      "fusion_s": 0.29434075500012113,
+      "total_model_s": 347.81487506099984,
+      "total_with_seg_s": 347.81487506099984,
+      "min_u8": 0,
+      "max_u8": 255,
+      "mean_u8": 122.53170585632324
+    },
+    "463.png": {
+      "lung_seg_s": 0.0,
+      "encode_s": 29.387827515000026,
+      "denoise_s": 254.5150631890001,
+      "decode_s": 31.667350570999588,
+      "fusion_s": 0.3265470369997274,
+      "total_model_s": 315.89678831199944,
+      "total_with_seg_s": 315.89678831199944,
+      "min_u8": 0,
+      "max_u8": 250,
+      "mean_u8": 125.8448257446289
+    },
+    "854.png": {
+      "lung_seg_s": 0.0,
+      "encode_s": 28.53056217899939,
+      "denoise_s": 256.7218230420003,
+      "decode_s": 29.071187399000337,
+      "fusion_s": 0.3582991269995546,
+      "total_model_s": 314.6818717469996,
+      "total_with_seg_s": 314.6818717469996,
+      "min_u8": 0,
+      "max_u8": 255,
+      "mean_u8": 123.83498001098633
+    }
+  }
+}
