@@ -5,6 +5,7 @@ from xca_io import DATA_ROOT, OUT_ROOT
 from xca_multiframe_repair import run
 from track_gaps import run as track
 from fork_identity import run as verify_forks
+from gap_consensus import run as filter_gaps
 
 WINDOWS = [('416-21-1', 20), ('427-42-1', 0), ('538-10-1', 0), ('545-16-1', 20)]
 MODE = 'author_batch_stats'
@@ -26,6 +27,7 @@ def main():
         run(DATA_ROOT / seq, out, path)
         track(DATA_ROOT / seq, path, out, out)
         verify_forks(path, out, out, out)
+        filter_gaps(path, out, out, out)
 
 
 if __name__ == '__main__':
