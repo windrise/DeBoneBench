@@ -3,6 +3,7 @@ from pathlib import Path
 from rpca_v2_runner import run_row_band, merge_parts, merge_seq_538
 from xca_io import DATA_ROOT, OUT_ROOT
 from xca_multiframe_repair import run
+from track_gaps import run as track
 
 WINDOWS = [('416-21-1', 20), ('427-42-1', 0), ('538-10-1', 0), ('545-16-1', 20)]
 MODE = 'author_batch_stats'
@@ -20,7 +21,9 @@ def main():
     merge_seq_538(MODE)
     for seq, first in WINDOWS:
         path = OUT_ROOT / 'rpca_v2' / 'chunks' / f'{seq}_f{first:02d}_{first+19:02d}.npz'
-        run(DATA_ROOT / seq, OUT_ROOT / 'repair' / seq, path)
+        out = OUT_ROOT / 'repair' / seq
+        run(DATA_ROOT / seq, out, path)
+        track(DATA_ROOT / seq, path, out, out)
 
 
 if __name__ == '__main__':
