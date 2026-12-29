@@ -68,10 +68,11 @@ def cldice(mask, gt, center):
     return float(2*precision*recall/max(1.e-8, precision+recall))
 
 
-def audit(seq, pool, previous, current, data, masks, first=0):
+def audit(seq, pool, previous, current, data, masks, first=0,
+          names=('rpca_combined', 'rpca_identity'), versions=('v3', 'v4')):
     ids, base, _, candidates = load(pool/seq, 'rpca')
-    old_ids, old_base, v3, old = load(previous/seq, 'rpca_combined')
-    new_ids, new_base, v4, new = load(current/seq, 'rpca_identity')
+    old_ids, old_base, v3, old = load(previous/seq, names[0])
+    new_ids, new_base, v4, new = load(current/seq, names[1])
     check(np.array_equal(ids, old_ids) and np.array_equal(ids, new_ids), 'frame IDs changed')
     check(np.array_equal(base, old_base) and np.array_equal(base, new_base), 'base changed')
     valid = image(masks/(seq+'_valid_fov.png'))
@@ -104,8 +105,9 @@ def audit(seq, pool, previous, current, data, masks, first=0):
             hits = int(y[idx].sum())
             full = ref[a] != 0 and ref[a] == ref[b] and hits == len(pixels)
             tag = 'full' if full else ('miss' if hits == 0 else 'partial')
-            records.append(dict(seq=seq, frame=i, ends=[a,b], pixels=pixels, v3=present3, v4=present4,
-                                hits=hits, category=tag, same_component_v4=bool(v4cc[a] == v4cc[b])))
+            records.append({'seq': seq, 'frame': i, 'ends': [a,b], 'pixels': pixels,
+                            versions[0]: present3, versions[1]: present4, 'hits': hits,
+                            'category': tag, 'same_component_'+versions[1]: bool(v4cc[a] == v4cc[b])})
     return records, scores
 
 

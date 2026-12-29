@@ -17,7 +17,7 @@ def read(p):
     y=cv2.imread(str(p),0)
     if y is None:raise FileNotFoundError(p)
     return y>0
-for method in ['rpca','rpca_confirmed','rpca_tracked','rpca_combined','rpca_identity','median']:
+for method in ['rpca','rpca_confirmed','rpca_tracked','rpca_combined','rpca_identity','rpca_consensus','median']:
     agg=[]; cases=[]; outside=0
     for p in sorted(B.glob('*/'+method+'.npz')):
         k=p.parent.name
