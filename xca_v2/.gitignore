@@ -1,0 +1,8 @@
+outputs/
+__pycache__/
+*.npz
+*.png
+*.html
+*.pkl
+*.pt
+*.pth
