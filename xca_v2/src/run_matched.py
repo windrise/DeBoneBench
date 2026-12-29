@@ -4,6 +4,7 @@ from rpca_v2_runner import run_row_band, merge_parts, merge_seq_538
 from xca_io import DATA_ROOT, OUT_ROOT
 from xca_multiframe_repair import run
 from track_gaps import run as track
+from fork_identity import run as verify_forks
 
 WINDOWS = [('416-21-1', 20), ('427-42-1', 0), ('538-10-1', 0), ('545-16-1', 20)]
 MODE = 'author_batch_stats'
@@ -24,6 +25,7 @@ def main():
         out = OUT_ROOT / 'repair' / seq
         run(DATA_ROOT / seq, out, path)
         track(DATA_ROOT / seq, path, out, out)
+        verify_forks(path, out, out, out)
 
 
 if __name__ == '__main__':
