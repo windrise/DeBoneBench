@@ -62,6 +62,13 @@ def load_sequence(seq: str, data_root: Path = DATA_ROOT, *, with_reference: bool
         raise FileNotFoundError(f"Sequence dir missing: {seq_dir}")
 
     ori_names = sort_humanly([f.name for f in seq_dir.iterdir() if (f.name.startswith("ori_") or f.name.startswith("IMG")) and f.suffix.lower()==".png" and f.is_file()])
+    if not ori_names:
+        raise ValueError(f"No original frames found in {seq_dir}")
+    if any(name.startswith("ori_") for name in ori_names):
+        if ori_names != [f"ori_{i+1}.png" for i in range(len(ori_names))]:
+            raise ValueError("Expected consecutive ori_1.png ... ori_N.png without mixed naming")
+    elif with_reference:
+        raise ValueError("Reference alignment requires consecutive ori_1.png ... ori_N.png")
     ori_list, gt_ves_list, gt_bg_list = [], [], []
     frame_ids = []
 

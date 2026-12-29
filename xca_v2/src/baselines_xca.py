@@ -34,18 +34,10 @@ import numpy as np
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from xca_io import OUT_ROOT, SEQUENCES, load_sequence
+from xca_io import OUT_ROOT, SEQUENCES, build_valid_fov_mask, load_sequence
 
 RADII = (3, 6, 10, 16)
 N_ORIENTS = 8
-
-
-def load_valid_fov(seq: str) -> np.ndarray:
-    p = OUT_ROOT / "masks" / f"{seq}_valid_fov.png"
-    m = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
-    if m is None:
-        raise FileNotFoundError(f"Missing valid_fov mask: {p}. Run xca_io.py first.")
-    return m > 127
 
 
 def fill_invalid_fov(img: np.ndarray, valid_fov: np.ndarray, sigma: float = 6.0) -> np.ndarray:
@@ -206,7 +198,7 @@ def run_fast_baselines(seqs):
         data = load_sequence(seq)
         ori = data["ori"]
         T = data["num_frames"]
-        valid_fov = load_valid_fov(seq)
+        valid_fov, _ = build_valid_fov_mask(ori)
 
         # 1. temporal_median
         t0 = time.perf_counter()
@@ -275,7 +267,7 @@ def run_reg_baselines(seqs):
         data = load_sequence(seq)
         ori = data["ori"]
         T = data["num_frames"]
-        valid_fov = load_valid_fov(seq)
+        valid_fov, _ = build_valid_fov_mask(ori)
         valid_f32 = valid_fov.astype(np.float32)
 
         cache = np.load(OUT_ROOT / "baselines" / "_cache" / f"{seq}_prior.npz")

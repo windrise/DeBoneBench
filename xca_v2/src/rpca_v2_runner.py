@@ -6,7 +6,7 @@ Key fixes vs historical v1 (scripts/run_rpca_unet.py):
     as well as eval_running_stats and author_batch_stats_normD, selected strictly from BN ablation.
   - Reflect padding (pad=16 -> 544x544, 16x16=256 patches of 64x64x20, stride=32) eliminates
     boundary artifacts and 32px grid discontinuities.
-  - Normalized 2D raised-cosine/Hann blending (0.15 + 0.85 * outer(hann(64), hann(64))).
+  - Normalized 2D raised-cosine/Hann blending (outer(w, w), w = 0.15 + 0.85 * hanning(64)).
   - Row-band checkpointing so every CPU command completes cleanly inside timeout limits.
   - Temporal overlap blending helper for tail window (N-20..N-1) so frames are counted once.
 """
@@ -224,7 +224,7 @@ def merge_parts(save_tag: str, seq: str, start_frame: int, bn_mode: str):
         "pad": PAD,
         "patch": PATCH,
         "stride": STRIDE,
-        "window_blend": "0.15 + 0.85 * outer(hanning(64), hanning(64))",
+        "window_blend": "outer(w, w), w = 0.15 + 0.85 * hanning(64)",
         "total_patches": total_patches,
         "threads_per_band": threads_list,
         "runtime_s": round(total_s, 2),
